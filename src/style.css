@@ -8,13 +8,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="tabpanel"]:
 a { color: var(--site-accent); text-underline-offset: 3px; }
 [hidden] { display: none !important; }
 .app-shell { width: min(var(--site-content-width), calc(100% - 80px)); margin: 0 auto; padding-bottom: 32px; }
-.app-top { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; }
-.home-return, .theme-switch { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; border: 1px solid var(--site-border); border-radius: var(--site-radius-control); background: var(--site-surface); color: var(--site-text); }
-.home-return { padding: 0 12px; font-size: 12px; text-decoration: none; }
-.theme-switch { width: 40px; padding: 0; font-size: 18px; }
-.home-return:hover { background: var(--site-soft); }
-.theme-sun, [data-theme="dark"] .theme-moon { display: none; }
-[data-theme="dark"] .theme-sun { display: inline; }
 .page-heading { display: flex; justify-content: space-between; align-items: flex-end; padding: 24px 0 29px; gap: 28px; }
 .eyebrow { display: flex; align-items: center; gap: 9px; font: 11px var(--site-font-mono); color: var(--site-accent); letter-spacing: .14em; margin: 0 0 13px; }
 .eyebrow-line { display: inline-block; width: 21px; height: 1px; background: var(--site-accent); }
@@ -329,3 +322,9 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .dialog-actions>form { margin: 0; }
 @media (max-width: 900px) { .plan-comparison { grid-template-columns: minmax(0, 1fr); } .data-toolbar>small { width: 100%; margin-left: 0; } }
 @media (max-width: 700px) { .seed-note { margin-block: 6px; } .plan-toolbar { padding-inline: 10px; } .plan-single, .plan-comparison { padding-inline: 10px; } .data-toolbar { padding: 10px; } .wide-dialog { padding: 18px; } .inspect-cell { max-width: 220px; } .labs-panel>summary>span { display: block; margin: 4px 0 0 14px; } }
+
+/* Shared site shell, with the SQL workbench kept independent. */
+.app-shell{padding-top:12px}
+.site-ui-footer{margin-top:16px}
+@media(max-width:900px){.app-shell{width:calc(100% - 56px)}}
+@media(max-width:700px){.app-shell{width:calc(100% - 40px);padding-top:0}}

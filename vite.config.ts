@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { renderPageShell } from './vendor/site-ui/build.mjs';
 
 export default defineConfig({
   base: '/pg-playground/',
@@ -7,7 +8,7 @@ export default defineConfig({
   optimizeDeps: { exclude: ['@electric-sql/pglite'] },
   worker: { format: 'es' },
   build: {assetsInlineLimit: 0},
-  plugins: [{
+  plugins: [{name:'shared-site-shell',transformIndexHtml:{order:'pre',handler:html=>renderPageShell(html,'pg-playground')}},{
     name: 'content-security-policy',
     apply: 'build',
     transformIndexHtml(html) {
